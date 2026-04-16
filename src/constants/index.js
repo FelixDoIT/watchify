@@ -1,5 +1,6 @@
 export const TMDB_BASE_URL = 'https://api.themoviedb.org/3'
 export const TMDB_IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/w500'
+export const TMDB_BACKDROP_BASE_URL = 'https://image.tmdb.org/t/p/original'
 export const JIKAN_BASE_URL = import.meta.env.DEV
   ? '/jikan'
   : 'https://api.jikan.moe/v4'

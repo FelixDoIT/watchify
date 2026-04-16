@@ -12,7 +12,7 @@ const MOVIE_TABS = [
 
 const Movies = () => {
   const [tab, setTab] = useState('movie')
-  const { sortedItems, genres, selectedGenre, setSelectedGenre, sortBy, setSortBy, loading, error } = useTMDBPage({ tab })
+  const { sortedItems, genres, selectedGenre, setSelectedGenre, sortBy, setSortBy, loading, loadingMore, hasMore, loadMore, error } = useTMDBPage({ tab })
 
   const handleTabChange = (value) => { setTab(value); setSelectedGenre(null) }
   const genreItems = genres.map(genre => ({ label: genre.name, value: genre.id || genre.mal_id }))
@@ -25,6 +25,17 @@ const Movies = () => {
       <SortBar value={sortBy} onChange={setSortBy} />
       <ChipBar items={genreItems} activeValue={selectedGenre} onChange={setSelectedGenre} allLabel="All" className="mb-6 gap-2" />
       <MediaGrid items={sortedItems} type={tab === 'movie' ? MEDIA_TYPES.MOVIE : MEDIA_TYPES.TV} loading={loading} error={error} />
+      {hasMore && (
+        <div className="mt-6 flex justify-center">
+          <button
+            onClick={loadMore}
+            disabled={loadingMore}
+            className="rounded-full border border-slate-300/20 bg-slate-900/70 px-6 py-2 text-sm font-semibold text-slate-300 transition hover:border-teal-300/60 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {loadingMore ? 'Loading…' : 'Load More'}
+          </button>
+        </div>
+      )}
     </div>
   )
 }

@@ -101,16 +101,15 @@ jikan.interceptors.response.use(
 )
 
 // Anime
-export const getTrendingAnime = () => getJikanList('/seasons/now')
-export const getSeasonalAnime = getTrendingAnime // alias — same endpoint
+export const getTrendingAnime = (page = 1) => getJikanList('/seasons/now', { params: { page } })
 export const getAnimeDetail = (id) => getJikanDetail(`/anime/${id}`)
-export const searchAnime = (query) => getJikanList('/anime', { params: { q: query, sfw: true } })
-export const getAnimeByGenre = (genreId) => getJikanList('/anime', { params: { genres: genreId, sfw: true } })
+export const searchAnime = (query, page = 1) => getJikanList('/anime', { params: { q: query, sfw: true, page } })
+export const getAnimeByGenre = (genreId, page = 1) => getJikanList('/anime', { params: { genres: genreId, sfw: true, page } })
 export const getAnimeGenres = () => getJikanList('/genres/anime', { params: { filter: 'genres' } })
 
 // Manga
-export const getTrendingManga = () => getJikanList('/top/manga')
+export const getTrendingManga = (page = 1) => getJikanList('/top/manga', { params: { page } })
 export const getMangaDetail = (id) => getJikanDetail(`/manga/${id}`)
-export const searchManga = (query) => getJikanList('/manga', { params: { q: query, sfw: true } })
-export const getMangaByGenre = (genreId) => getJikanList('/manga', { params: { genres: genreId, sfw: true } })
+export const searchManga = (query, page = 1) => getJikanList('/manga', { params: { q: query, sfw: true, page } })
+export const getMangaByGenre = (genreId, page = 1) => getJikanList('/manga', { params: { genres: genreId, sfw: true, page } })
 export const getMangaGenres = () => getJikanList('/genres/manga', { params: { filter: 'genres' } })

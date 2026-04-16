@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { getTMDBImage, formatDate, formatScore } from '../../utils'
-import { showToast } from '../../utils/toast'
+import { showToast } from '../../utils'
 import { MEDIA_TYPES } from '../../constants'
 import useBookmark from '../../hooks/useBookmark'
 

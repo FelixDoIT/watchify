@@ -6,7 +6,6 @@ import { MEDIA_TYPES } from '../../constants'
 import { FALLBACK_ANIME } from '../../constants/fallbackJikan'
 import useFetch from '../../hooks/useFetch'
 
-// Module-level stable refs — no useCallback needed
 const Home = () => {
   const { data: animeData, loading: loadingAnime, error: animeError } = useFetch(getTrendingAnime)
   const { data: moviesData, loading: loadingMovies, error: moviesError } = useFetch(getTrendingMovies)

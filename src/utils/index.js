@@ -1,4 +1,4 @@
-import { TMDB_IMAGE_BASE_URL } from '../constants'
+import { TMDB_IMAGE_BASE_URL, TMDB_BACKDROP_BASE_URL } from '../constants'
 
 const getMediaDate = (item) => {
   const value =
@@ -43,6 +43,11 @@ export const getTMDBImage = (path) => {
   return `${TMDB_IMAGE_BASE_URL}${path}`
 }
 
+export const getTMDBBackdrop = (path) => {
+  if (!path) return null
+  return `${TMDB_BACKDROP_BASE_URL}${path}`
+}
+
 export const formatDate = (date) => {
   if (!date) return 'N/A'
   return new Date(date).getFullYear()
@@ -59,4 +64,12 @@ export const truncateText = (text, maxLength = 150) => {
   if (!text) return 'No description available.'
   if (text.length <= maxLength) return text
   return text.slice(0, maxLength) + '...'
+}
+
+export const TOAST_EVENT = 'watchify-toast'
+
+export const showToast = (message, type = 'info') => {
+  window.dispatchEvent(
+    new CustomEvent(TOAST_EVENT, { detail: { message, type } })
+  )
 }
