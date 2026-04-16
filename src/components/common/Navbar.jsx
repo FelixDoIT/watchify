@@ -1,10 +1,15 @@
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { NAV_LINKS } from '../../constants'
 
 const Navbar = () => {
+  const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
   const navLinkBase = 'text-sm font-semibold text-slate-300 transition-colors hover:text-white'
+
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [location])
 
   return (
     <nav className="sticky top-0 z-50 border-b border-slate-300/20 bg-slate-950/80 px-4 py-4 backdrop-blur-xl sm:px-6">

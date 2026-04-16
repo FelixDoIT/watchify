@@ -87,6 +87,7 @@ const Detail = () => {
           <img
             src={image || '/placeholder.svg'}
             alt={title}
+            onError={e => { e.target.onerror = null; e.target.src = '/placeholder.svg' }}
             className="w-full rounded-2xl shadow-2xl border border-slate-300/15"
           />
           <button
