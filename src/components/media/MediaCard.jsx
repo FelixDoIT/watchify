@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { getTMDBImage, formatDate, formatScore } from '../../utils'
-import { showToast } from '../../utils'
+import { Card, Badge, Button } from 'react-bootstrap'
+import { getTMDBImage, formatDate, formatScore, truncateText, showToast, showPreview } from '../../utils'
 import { MEDIA_TYPES } from '../../constants'
 import useBookmark from '../../hooks/useBookmark'
 
@@ -22,51 +22,67 @@ const MediaCard = ({ item, type }) => {
   const handleBookmark = (e) => {
     e.preventDefault()
     const data = { id: mediaId, type, title, image, score, year }
-
     if (bookmarked) {
       removeBookmark(mediaId, type)
       showToast('Removed from saved', 'success')
-      return
+    } else {
+      addBookmark(data)
+      showToast('Saved', 'success')
     }
+  }
 
-    addBookmark(data)
-    showToast('Saved', 'success')
+  const handlePreview = (e) => {
+    e.preventDefault()
+    showPreview({ id: mediaId, type, title, image, score, year, typeLabel, synopsis: truncateText(item.synopsis || item.overview, 200) })
   }
 
   return (
     <Link
       to={`/detail/${type}/${item.mal_id || item.id}`}
-      className="group relative overflow-hidden rounded-2xl border border-slate-300/20 bg-slate-900/70 shadow-lg shadow-black/25 transition duration-200 hover:-translate-y-1 hover:border-teal-300/60 hover:shadow-2xl hover:shadow-black/35"
+      className="text-decoration-none d-block h-100 media-card-wrap hover-lift"
     >
-      {/* Image */}
-      <div className="relative aspect-2/3 overflow-hidden">
-        <img
-          src={image || '/placeholder.svg'}
-          alt={title}
-          className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-        />
-        {/* Bookmark Button */}
-        <button
-          onClick={handleBookmark}
-          aria-label={bookmarked ? 'Remove bookmark' : 'Add bookmark'}
-          className="absolute top-2 right-2 flex h-9 w-9 items-center justify-center rounded-full border border-slate-300/35 bg-slate-950/70 text-lg leading-none backdrop-blur transition hover:scale-110"
-        >
-          {bookmarked ? '-' : '+'}
-        </button>
-        {/* Type Badge */}
-        <span className="absolute top-2 left-2 rounded-full border border-slate-300/25 bg-teal-950/70 px-2 py-0.5 text-xs text-teal-200">
-          {typeLabel}
-        </span>
-      </div>
-
-      {/* Info */}
-      <div className="p-3.5">
-        <h3 className="text-sm font-semibold text-white truncate">{title}</h3>
-        <div className="mt-1 flex items-center justify-between text-xs text-slate-400">
-          <span>⭐ {score}</span>
-          <span>{year}</span>
+      <Card className="h-100 border overflow-hidden">
+        <div className="position-relative overflow-hidden" style={{ aspectRatio: '2/3' }}>
+          <img
+            src={image || '/placeholder.svg'}
+            alt={title}
+            className="w-100 h-100"
+            style={{ objectFit: 'cover', transition: 'transform 0.3s' }}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.05)' }}
+            onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)' }}
+          />
+          <Button
+            variant="light"
+            size="sm"
+            onClick={handlePreview}
+            aria-label="Quick preview"
+            className="position-absolute rounded-circle card-overlay-btn d-flex align-items-center justify-content-center p-0"
+            style={{ bottom: 8, right: 8, width: 32, height: 32, fontSize: 14 }}
+          >
+            👁
+          </Button>
+          <Button
+            variant="light"
+            size="sm"
+            onClick={handleBookmark}
+            aria-label={bookmarked ? 'Remove bookmark' : 'Add bookmark'}
+            className="position-absolute rounded-circle d-flex align-items-center justify-content-center p-0"
+            style={{ top: 8, right: 8, width: 36, height: 36, fontSize: 18 }}
+          >
+            {bookmarked ? '−' : '+'}
+          </Button>
+          <Badge bg="info" className="text-dark position-absolute top-0 start-0 m-2">
+            {typeLabel}
+          </Badge>
         </div>
-      </div>
+        <Card.Body className="p-2">
+          <Card.Title as="h6" className="mb-1 text-truncate small fw-semibold">{title}</Card.Title>
+          <div className="d-flex justify-content-between small text-body-secondary">
+            <span>⭐ {score}</span>
+            <span>{year}</span>
+          </div>
+        </Card.Body>
+      </Card>
     </Link>
   )
 }

@@ -1,77 +1,60 @@
 import { useState, useEffect } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { NavLink, Link, useLocation } from 'react-router-dom'
+import { Navbar, Nav, Container, Button } from 'react-bootstrap'
 import { NAV_LINKS } from '../../constants'
+import useTheme from '../../hooks/useTheme'
 
-const Navbar = () => {
+const AppNavbar = () => {
   const location = useLocation()
-  const [menuOpen, setMenuOpen] = useState(false)
-  const navLinkBase = 'text-sm font-semibold text-slate-300 transition-colors hover:text-white'
+  const [expanded, setExpanded] = useState(false)
+  const { dark, toggle } = useTheme()
 
-  useEffect(() => {
-    setMenuOpen(false)
-  }, [location])
+  useEffect(() => { setExpanded(false) }, [location])
+
+  const ThemeBtn = ({ className = '' }) => (
+    <Button
+      variant="outline-secondary"
+      size="sm"
+      onClick={toggle}
+      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className={`rounded-circle p-0 d-flex align-items-center justify-content-center ${className}`}
+      style={{ width: 32, height: 32 }}
+    >
+      {dark ? '☀️' : '🌙'}
+    </Button>
+  )
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-slate-300/20 bg-slate-950/80 px-4 py-4 backdrop-blur-xl sm:px-6">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Logo */}
-        <Link to="/" aria-label="Watchify home" className="text-2xl font-bold tracking-tight text-white drop-shadow-[0_0_14px_rgba(45,212,191,0.35)] sm:text-[1.65rem]">
-          Watchify
-        </Link>
+    <Navbar expand="md" sticky="top" className="navbar-glass border-bottom" expanded={expanded} onToggle={setExpanded}>
+      <Container fluid="xl">
+        <Navbar.Brand as={Link} to="/" className="fw-bold fs-4 brand-glow">Watchify</Navbar.Brand>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-6">
-          {NAV_LINKS.map(link => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              className={({ isActive }) =>
-                `${navLinkBase} ${
-                  isActive
-                    ? 'text-teal-300'
-                    : ''
-                }`
-              }
-            >
-              {link.name}
-            </NavLink>
-          ))}
+        {/* Mobile: theme + hamburger */}
+        <div className="d-flex align-items-center gap-2 d-md-none">
+          <ThemeBtn />
+          <Navbar.Toggle aria-controls="main-nav" />
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-xl text-slate-300 transition-colors hover:text-white"
-        >
-          {menuOpen ? '✕' : '☰'}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      {menuOpen && (
-        <div className="md:hidden mt-4 px-2">
-          <div className="flex flex-col gap-3 rounded-xl border border-slate-300/20 bg-slate-900/90 p-3">
+        <Navbar.Collapse id="main-nav">
+          <Nav className="ms-md-auto mb-2 mb-md-0 gap-md-1">
             {NAV_LINKS.map(link => (
               <NavLink
                 key={link.path}
                 to={link.path}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => setExpanded(false)}
                 className={({ isActive }) =>
-                  `${navLinkBase} ${
-                    isActive
-                      ? 'text-teal-300'
-                      : ''
-                  }`
+                  `nav-link fw-semibold ${isActive ? 'text-info' : 'text-body-secondary'}`
                 }
               >
                 {link.name}
               </NavLink>
             ))}
-          </div>
-        </div>
-      )}
-    </nav>
+          </Nav>
+          <ThemeBtn className="d-none d-md-flex ms-2" />
+        </Navbar.Collapse>
+      </Container>
+    </Navbar>
   )
 }
 
-export default Navbar
+export default AppNavbar

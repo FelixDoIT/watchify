@@ -1,22 +1,32 @@
+import { Row, Col, Alert } from 'react-bootstrap'
 import MediaCard from './MediaCard'
-import Spinner from '../common/Spinner'
+import MediaCardSkeleton from './MediaCardSkeleton'
 
-const MediaGrid = ({ title, items, type, loading, error, showEmptyState = true }) => {
-  if (loading) return <Spinner />
+const MediaGrid = ({ title, items, type, loading, error, showEmptyState = true, skeletonCount = 10 }) => {
+  if (loading) return (
+    <section className="mb-5">
+      {title && <h2 className="section-heading mb-3">{title}</h2>}
+      <Row xs={2} sm={3} md={4} lg={5} className="g-3">
+        {Array.from({ length: skeletonCount }).map((_, i) => (
+          <Col key={i}><MediaCardSkeleton /></Col>
+        ))}
+      </Row>
+    </section>
+  )
 
   if (error) return (
-    <div className="rounded-2xl border border-rose-300/35 bg-rose-500/10 px-4 py-16 text-center text-rose-200">
-      <p className="text-4xl mb-3">😵</p>
-      <p>{error}</p>
-    </div>
+    <Alert variant="danger" className="text-center py-5 rounded-3">
+      <p className="fs-1 mb-2">😵</p>
+      <p className="mb-0">{error}</p>
+    </Alert>
   )
 
   if (!items || items.length === 0) {
     if (!showEmptyState) return null
     return (
-      <div className="rounded-2xl border border-slate-300/20 bg-slate-900/65 px-4 py-16 text-center text-slate-300">
-        <p className="text-4xl mb-3">😕</p>
-        <p>No results found!</p>
+      <div className="text-center py-5 border rounded-3 bg-body-secondary">
+        <p className="fs-1 mb-2">😕</p>
+        <p className="text-body-secondary mb-0">No results found!</p>
       </div>
     )
   }
@@ -31,19 +41,15 @@ const MediaGrid = ({ title, items, type, loading, error, showEmptyState = true }
   })
 
   return (
-    <section className="mb-10">
-      {title && (
-        <h2 className="mb-3 text-xl font-bold tracking-tight text-slate-100">{title}</h2>
-      )}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+    <section className="mb-5">
+      {title && <h2 className="section-heading mb-3">{title}</h2>}
+      <Row xs={2} sm={3} md={4} lg={5} className="g-3">
         {uniqueItems.map((item, index) => (
-          <MediaCard
-            key={`${type}-${item.mal_id ?? item.id ?? index}`}
-            item={item}
-            type={type}
-          />
+          <Col key={`${type}-${item.mal_id ?? item.id ?? index}`}>
+            <MediaCard item={item} type={type} />
+          </Col>
         ))}
-      </div>
+      </Row>
     </section>
   )
 }

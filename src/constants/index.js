@@ -20,10 +20,6 @@ export const NAV_LINKS = [
   { name: 'Bookmarks', path: '/bookmarks' },
 ]
 
-// Shared tab button Tailwind classes
-export const TAB_BASE = 'rounded-full border border-slate-300/20 bg-slate-900/70 px-4 py-1.5 text-sm font-semibold text-slate-300 transition hover:-translate-y-0.5 hover:border-slate-300/40 hover:text-white'
-export const TAB_ACTIVE = 'border-transparent bg-linear-to-r from-teal-300 to-teal-200 text-slate-900'
-
 // Shared media tab definitions (SearchPage, BookmarksPage)
 export const MEDIA_TABS = [
   { label: '🎌 Anime', value: MEDIA_TYPES.ANIME },

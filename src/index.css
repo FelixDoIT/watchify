@@ -1,20 +1,185 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
-@import "tailwindcss";
-
-html,
-body,
-#root {
-  min-height: 100%;
-}
 
 body {
-  margin: 0;
   font-family: 'Manrope', 'Segoe UI', sans-serif;
 }
 
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4 {
   font-family: 'Space Grotesk', 'Manrope', sans-serif;
+}
+
+/* Background gradient overlay */
+.app-bg {
+  background-color: #f1f5f9;
+  background-image:
+    radial-gradient(900px 400px at 10% -10%, rgba(45, 212, 191, 0.09), transparent 55%),
+    radial-gradient(700px 380px at 92% 5%, rgba(251, 146, 60, 0.07), transparent 55%);
+}
+[data-bs-theme="dark"] .app-bg {
+  background-color: #060b14;
+  background-image:
+    radial-gradient(1200px 500px at 18% -5%, rgba(45, 212, 191, 0.18), transparent 55%),
+    radial-gradient(900px 460px at 88% -8%, rgba(251, 146, 60, 0.14), transparent 50%),
+    radial-gradient(700px 600px at 55% 100%, rgba(139, 92, 246, 0.10), transparent 60%);
+}
+
+/* Gradient button */
+.btn-gradient {
+  background: linear-gradient(to right, #5eead4, #fdba74);
+  color: #0f172a !important;
+  border: none;
+  font-weight: 700;
+}
+.btn-gradient:hover {
+  filter: brightness(1.1);
+  color: #0f172a !important;
+}
+
+/* Gradient text for hero */
+.text-gradient {
+  background: linear-gradient(to right, #5eead4, #fdba74);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Skeleton loading pulse */
+@keyframes watchify-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.skeleton-pulse {
+  animation: watchify-pulse 1.5s ease-in-out infinite;
+}
+.skeleton-block {
+  background-color: var(--bs-secondary-bg);
+  border-radius: var(--bs-border-radius);
+}
+
+/* Card hover lift */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Card overlay buttons (preview eye) hidden until hover */
+.media-card-wrap .card-overlay-btn {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.media-card-wrap:hover .card-overlay-btn {
+  opacity: 1;
+}
+
+/* Section headings with gradient accent bar */
+.section-heading {
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+  padding-left: 14px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.section-heading::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 70%;
+  min-height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(to bottom, #5eead4, #fdba74);
+}
+
+/* Watchify brand name glow */
+.brand-glow {
+  text-shadow: 0 0 14px rgba(45, 212, 191, 0.4);
+}
+
+/* Navbar glassmorphism — frosted glass effect */
+.navbar-glass {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+[data-bs-theme="dark"] .navbar-glass {
+  background: rgba(15, 23, 42, 0.82) !important;
+}
+
+/* ── Search Bar ── */
+.search-bar-wrap {
+  /* container — no visual style itself */
+}
+
+.search-bar-inner {
+  background: var(--bs-body-bg);
+  border: 1.5px solid var(--bs-border-color);
+  border-radius: 999px;
+  padding: 6px 8px 6px 18px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-bar-focused {
+  border-color: #5eead4;
+  box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.18), 0 4px 24px rgba(0, 0, 0, 0.07);
+}
+
+.search-bar-icon {
+  color: var(--bs-secondary-color);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.search-bar-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--bs-body-color);
+  font-size: 1rem;
+  font-family: 'Manrope', sans-serif;
+  min-width: 0;
+  padding: 4px 0;
+}
+
+.search-bar-input::placeholder {
+  color: var(--bs-secondary-color);
+}
+
+.search-bar-clear {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--bs-secondary-color);
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0 4px;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+.search-bar-clear:hover {
+  color: var(--bs-body-color);
+}
+
+.search-bar-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 7px 22px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: filter 0.15s, transform 0.15s;
+}
+.search-bar-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
 }

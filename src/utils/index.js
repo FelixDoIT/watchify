@@ -73,3 +73,9 @@ export const showToast = (message, type = 'info') => {
     new CustomEvent(TOAST_EVENT, { detail: { message, type } })
   )
 }
+
+export const PREVIEW_EVENT = 'watchify-preview'
+
+export const showPreview = (data) => {
+  window.dispatchEvent(new CustomEvent(PREVIEW_EVENT, { detail: data }))
+}

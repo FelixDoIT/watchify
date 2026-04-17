@@ -1,30 +1,54 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 const SearchBar = ({ placeholder = 'Search anime, manga, movies...' }) => {
   const [query, setQuery] = useState('')
+  const [focused, setFocused] = useState(false)
   const navigate = useNavigate()
+  const inputRef = useRef(null)
 
   const handleSearch = (e) => {
     e.preventDefault()
     if (!query.trim()) return
     navigate(`/search?q=${encodeURIComponent(query.trim())}`)
     setQuery('')
+    inputRef.current?.blur()
   }
 
   return (
-    <form onSubmit={handleSearch} className="flex w-full max-w-2xl items-center gap-2 rounded-2xl border border-slate-300/20 bg-slate-900/70 p-2 shadow-xl shadow-black/25 backdrop-blur">
-      <span className="pl-2 text-teal-300">
-        🔍
-      </span>
-      <input
-        type="text"
-        value={query}
-        onChange={e => setQuery(e.target.value)}
-        placeholder={placeholder}
-        className="min-w-0 flex-1 bg-transparent px-1 py-2 text-slate-100 placeholder:text-slate-400 focus:outline-none"
-      />
-      <button type="submit" className="rounded-xl bg-linear-to-r from-teal-300 to-orange-300 px-3 py-2 text-sm font-bold text-slate-900 transition hover:brightness-110">Search</button>
+    <form onSubmit={handleSearch} className="search-bar-wrap w-100" style={{ maxWidth: 620 }}>
+      <div className={`search-bar-inner d-flex align-items-center gap-2 ${focused ? 'search-bar-focused' : ''}`}>
+        <span className="search-bar-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </span>
+        <input
+          ref={inputRef}
+          type="text"
+          value={query}
+          onChange={e => setQuery(e.target.value)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          placeholder={placeholder}
+          className="search-bar-input flex-fill"
+          autoComplete="off"
+        />
+        {query && (
+          <button
+            type="button"
+            className="search-bar-clear"
+            onClick={() => { setQuery(''); inputRef.current?.focus() }}
+            aria-label="Clear"
+          >
+            ×
+          </button>
+        )}
+        <button type="submit" className="search-bar-btn btn-gradient">
+          Search
+        </button>
+      </div>
     </form>
   )
 }

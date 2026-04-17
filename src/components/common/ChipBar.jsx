@@ -1,25 +1,36 @@
-import { TAB_BASE, TAB_ACTIVE } from '../../constants'
+import { Button } from 'react-bootstrap'
 
-const ChipBar = ({ items, activeValue, onChange, allLabel, className = 'mb-6' }) => (
-  <div className={`flex flex-wrap gap-3 ${className}`}>
-    {allLabel && (
-      <button
-        onClick={() => onChange(null)}
-        className={`${TAB_BASE} ${activeValue === null || activeValue === undefined ? TAB_ACTIVE : ''}`}
-      >
-        {allLabel}
-      </button>
-    )}
-    {items.map(item => (
-      <button
-        key={item.value}
-        onClick={() => onChange(item.value)}
-        className={`${TAB_BASE} ${activeValue === item.value ? TAB_ACTIVE : ''}`}
-      >
-        {item.label}
-      </button>
-    ))}
-  </div>
-)
+const ChipBar = ({ items, activeValue, onChange, allLabel, className = 'mb-4' }) => {
+  const isActive = (val) =>
+    val === null
+      ? activeValue === null || activeValue === undefined
+      : activeValue === val
+
+  return (
+    <div className={`d-flex flex-wrap gap-2 ${className}`}>
+      {allLabel && (
+        <Button
+          size="sm"
+          variant={isActive(null) ? 'info' : 'outline-secondary'}
+          className={`rounded-pill ${isActive(null) ? 'text-dark fw-semibold' : ''}`}
+          onClick={() => onChange(null)}
+        >
+          {allLabel}
+        </Button>
+      )}
+      {items.map(item => (
+        <Button
+          key={item.value}
+          size="sm"
+          variant={isActive(item.value) ? 'info' : 'outline-secondary'}
+          className={`rounded-pill ${isActive(item.value) ? 'text-dark fw-semibold' : ''}`}
+          onClick={() => onChange(item.value)}
+        >
+          {item.label}
+        </Button>
+      ))}
+    </div>
+  )
+}
 
 export default ChipBar
